@@ -54,7 +54,7 @@ The features describe two things: the URL itself (length, number of digits and s
 
 ### The leakage problem
 
-A very shallow decision tree reached 100% test accuracy, so we fit a tree of depth 3 and checked which features it used. Only three appeared: `URLSimilarityIndex`, `LineOfCode` and `IsHTTPS`. `URLSimilarityIndex` measures how similar a page is to known legitimate sites. In this dataset nearly every legitimate page sits at 100, while phishing pages spread out below about 90, so the score separates the classes almost by itself. We removed it from every model. The reasoning is also written as a comment at the top of `src/common.py`.
+A very shallow decision tree reached 100% test accuracy, so we fit a tree of depth 3 and checked which features it used. Only three appeared: `URLSimilarityIndex`, `LineOfCode` and `IsHTTPS`. `URLSimilarityIndex` measures how similar a page is to known legitimate sites. In this dataset nearly every legitimate page sits at 100, while about 98% of phishing pages score below 90, so the score separates the classes almost by itself. We removed it from every model. The reasoning is also written as a comment at the top of `src/common.py`.
 
 ## Methodology
 
@@ -135,7 +135,7 @@ To compare the models on one scale, we ranked each model's features by importanc
 
 ### Findings
 
-`IsHTTPS`, `HasSocialNet`, `NoOfSelfRef`, `NoOfExternalRef` and `LineOfCode` rank highest on average. The models do not agree on the exact order. The tree models lean on `LineOfCode` and the link counts, while the linear models and the neural network put more weight on `IsHTTPS` and the URL letter ratio. Still, the same group of features keeps appearing, which suggests the high scores come from real differences between phishing and legitimate pages and not from a single hidden shortcut.
+`IsHTTPS`, `HasSocialNet`, `NoOfSelfRef`, `NoOfExternalRef` and `LineOfCode` rank highest on average. The models do not agree on the exact order. The tree models lean on `LineOfCode` and the link counts, while the linear models and the neural network put more weight on `IsHTTPS` and the letter and special-character makeup of the URL. Still, the same group of features keeps appearing, which suggests the high scores come from real differences between phishing and legitimate pages and not from a single hidden shortcut.
 
 ### Output files
 
