@@ -1,0 +1,8 @@
+pandas>=3.0
+numpy>=2.4
+scikit-learn>=1.8
+xgboost>=3.3
+torch>=2.7
+shap>=0.52
+joblib>=1.5
+matplotlib>=3.11
